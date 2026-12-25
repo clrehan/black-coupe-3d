@@ -1,0 +1,139 @@
+@font-face { font-family: Archivo; src: url(/*FONT*/) format("woff2"); font-weight: 100 900; font-stretch: 62% 125%; font-display: swap; }
+
+:root { --ink: #111214; --soft: #4b4f54; --wall: #e1e3e4; --floor: #d2d5d7; --line: #a9adb1; --red: #b3120e; --text: #33363a; --on: #fff; --pad: clamp(1.25rem, 4vw, 4rem); }
+.night main, .night .bar:not(.paper), .inside main, .inside .bar:not(.paper) { --ink: #f1f3f5; --soft: #a3a9b0; --text: #c9ced3; --floor: #0a0c10; --on: #0a0c10; }
+* { box-sizing: border-box; margin: 0; }
+html { scroll-behavior: smooth; overscroll-behavior-y: none; -webkit-text-size-adjust: 100%; }
+body { font: 400 1.0625rem/1.5 Archivo, "Helvetica Neue", Arial, sans-serif; color: var(--ink); background: var(--floor); overflow-x: hidden; }
+a { color: inherit; text-underline-offset: .2em; text-decoration-thickness: 1px; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
+.sr, .skip:not(:focus) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.skip:focus { position: fixed; z-index: 9; top: .75rem; left: .75rem; padding: .6rem 1rem; background: var(--ink); color: #fff; }
+
+h1, h2 { font-stretch: 112%; font-weight: 640; letter-spacing: -.022em; line-height: 1.04; text-wrap: balance; }
+h2 { font-size: clamp(1.9rem, 3.5vw, 3.3rem); }
+
+.bar { position: fixed; z-index: 5; inset: 0 0 auto; display: flex; justify-content: space-between; padding: 1.1rem var(--pad); font-weight: 560; color: var(--ink); transition: color .4s; }
+.bar a { text-decoration: none; padding: .35rem 0; }
+.bar a:hover { text-decoration: underline; }
+.bar nav { display: flex; gap: 1.6rem; }
+
+/* The set: a wall, the car in front of it, dimension lines on top */
+.studio { position: fixed; inset: 0; height: 100lvh; overflow: hidden; background: linear-gradient(var(--wall) 0 46%, #dadcde 60%, var(--floor) 78%); }
+.studio > * { position: absolute; }
+.studio canvas, .dims { inset: 0; width: 100%; height: 100%; }
+.studio canvas { opacity: 0; }
+.ready .studio canvas { opacity: 1; }
+.dark { inset: 0; opacity: 0; background: linear-gradient(#06080b 30%, #0c1016 54%, #06080b 80%); }
+/* Inside the car the picture fills the screen, so the text gets a shaded side */
+.studio::after { content: ""; position: absolute; inset: 0; opacity: 0; transition: opacity .45s; background: linear-gradient(90deg, rgb(6 7 9 / .88), rgb(6 7 9 / .62) 26%, transparent 56%), linear-gradient(rgb(6 7 9 / .55), transparent 16%); }
+.inside .studio::after { opacity: 1; }
+.poster { left: 0; top: 0; width: 100%; height: 100%; object-fit: contain; }
+.ready .poster { opacity: 0; }
+.wall { left: 50%; top: 5vh; translate: -50% 0; font-size: min(50vw, 74vh); font-weight: 820; font-stretch: 125%; line-height: .86; letter-spacing: -.045em; color: #f4f5f5; transform-origin: 50% 0; will-change: transform, opacity; }
+.dims { opacity: 0; font-size: 1rem; font-weight: 560; }
+.dims path { stroke: var(--ink); fill: none; stroke-width: 1; }
+.dims text { fill: var(--ink); text-anchor: middle; font-variant-numeric: tabular-nums; }
+
+main { position: relative; z-index: 2; pointer-events: none; color: var(--ink); transition: color .4s; }
+main a, main button, main label, .turn { pointer-events: auto; }
+.scene { min-height: 165vh; padding: 0 var(--pad); }
+.hero { min-height: 135vh; }
+.hero h1 { position: absolute; top: calc(100svh - 8.2rem); font-size: clamp(1.7rem, 2.9vw, 2.7rem); }
+.hero p { position: absolute; top: calc(100svh - 4.4rem); color: var(--soft); }
+.copy { position: sticky; top: 34vh; max-width: 25rem; padding-bottom: 12vh; }
+.copy p { margin-top: 1.1rem; color: var(--text); max-width: 24rem; transition: color .4s; }
+.hero h1, .hero p { transition: opacity .7s; }
+.arriving .hero h1, .arriving .hero p { opacity: 0; }
+.copy.wide { top: 13vh; max-width: 46rem; }
+.big { display: grid; gap: 1rem; margin-top: 1.6rem; }
+.big div { display: grid; }
+.big dt { color: var(--soft); order: 2; }
+.big dd { font-size: clamp(2.4rem, 4.2vw, 3.9rem); font-weight: 640; font-stretch: 112%; line-height: 1; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+.big span { font-size: .45em; letter-spacing: 0; }
+
+.look { position: relative; min-height: 100svh; height: 100svh; }
+.turn { position: absolute; inset: 0; cursor: grab; touch-action: pan-y; }
+.turn:active { cursor: grabbing; }
+.turn:focus-visible { outline-offset: -6px; }
+.look h2 { position: absolute; top: 13vh; }
+.controls { position: absolute; left: var(--pad); right: var(--pad); bottom: 2.2rem; display: flex; align-items: end; justify-content: space-between; gap: 1.5rem; }
+.paints { border: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .4rem 1.5rem; }
+.paints legend { padding: 0; margin-bottom: .5rem; color: var(--soft); }
+.paints label { display: flex; align-items: center; gap: .6rem; min-height: 2.75rem; cursor: pointer; }
+.paints input { position: absolute; opacity: 0; }
+.paints i { width: 1.7rem; height: 1.7rem; border-radius: 50%; background: var(--c); border: 1px solid rgb(140 146 152 / .55); }
+.paints input:checked + i { box-shadow: 0 0 0 3px var(--floor), 0 0 0 5px var(--ink); }
+.paints input:focus-visible + i { outline: 2px solid var(--ink); outline-offset: 7px; }
+.buttons { display: flex; gap: .75rem; }
+.buttons button { font: inherit; font-weight: 560; color: var(--ink); background: none; border: 1.5px solid var(--ink); padding: .7rem 1.3rem; min-width: 8rem; white-space: nowrap; cursor: pointer; }
+.buttons [aria-pressed=true] { background: var(--ink); color: var(--on); }
+
+.figures, footer { position: relative; z-index: 3; padding: 0 var(--pad); background: #f1f2f2; }
+.figures { padding-top: 7rem; padding-bottom: 5rem; display: grid; grid-template-columns: minmax(12rem, 1fr) 2.2fr; gap: 2.5rem var(--pad); }
+.figures p { grid-column: 2; color: var(--soft); max-width: 40rem; }
+table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
+tr { border-top: 1px solid var(--line); } tr:last-child { border-bottom: 1px solid var(--line); }
+th, td { text-align: left; padding: .8rem 0; vertical-align: top; }
+th { font-weight: 400; color: var(--soft); width: 38%; padding-right: 1rem; }
+td { font-weight: 560; }
+.figures { z-index: 4; }
+/* Paper continues behind the figures, so nothing shows through while the end of the page stretches */
+footer::before { content: ""; position: absolute; z-index: -1; inset: -200px 0 auto; height: 201px; background: inherit; }
+footer { overflow-x: clip; grid-template-columns: minmax(0, 1fr); padding-top: 1rem; color: var(--soft); font-size: .95rem; display: grid; gap: .6rem; }
+footer p { max-width: 46rem; }
+/* line-height equals the cap height, so the letters stand exactly on the page edge */
+footer .end { overflow: clip; padding: .035em .075em 0 .03em; max-width: none; width: max-content; justify-self: center; margin: 4rem 0 0; font-size: min(50vw, 96vh); font-weight: 820; font-stretch: 125%; line-height: .668; letter-spacing: -.045em; color: #e2e4e6; transform-origin: 50% 100%; user-select: none; }
+
+/* Loading: the car's own side view, drawn by a passing light. Only transforms and opacity move, so it stays smooth while the page is busy. */
+.intro { position: fixed; z-index: 8; inset: 0; height: 100lvh; overflow: hidden; background: linear-gradient(#06080b 30%, #0c1016 54%, #06080b 80%); animation: leave .4s 40s forwards; }
+.draw { position: absolute; left: 50%; top: 50%; width: min(150vw, 1560px); aspect-ratio: 600 / 160; translate: -50% -50%; color: #dfe9f5; }
+.draw svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; fill: none; stroke: currentColor; stroke-width: 1; stroke-linejoin: round; }
+.wipe, .sweep, .wipe > div, .sweep > div { position: absolute; top: 0; bottom: 0; left: 0; width: 100%; }
+.wipe, .sweep { overflow: hidden; }
+.wipe { opacity: .82; animation: show 1.5s cubic-bezier(.5, 0, .2, 1) both; }
+.wipe > div { animation: hold 1.5s cubic-bezier(.5, 0, .2, 1) both; }
+.sweep { width: 16%; top: -20%; bottom: -20%; mask-image: linear-gradient(90deg, transparent, #000 45% 55%, transparent); animation: pass 1.7s 1.1s cubic-bezier(.35, .1, .6, .95) infinite both; }
+.sweep > div { width: 625%; top: 14.286%; bottom: 14.286%; animation: stay 1.7s 1.1s cubic-bezier(.35, .1, .6, .95) infinite both; }
+.sweep svg { stroke: #fff; stroke-width: 2.5; filter: drop-shadow(0 0 5px #8fc3ff) drop-shadow(0 0 14px #4f9cf0); }
+.draw .spin { inset: auto; width: 6.667%; height: auto; aspect-ratio: 1; animation: turn 1.1s linear infinite; }
+.road { position: absolute; left: 14%; right: 14%; top: 79.6%; height: 1px; overflow: hidden; mask-image: linear-gradient(90deg, transparent, #000 22% 78%, transparent); opacity: .5; }
+.road i { position: absolute; inset: 0 0 0 -20%; background: repeating-linear-gradient(90deg, currentColor 0 7%, transparent 7% 16.6667%); animation: road .42s linear infinite; }
+@keyframes show { from { transform: translateX(100%); } }
+@keyframes hold { from { transform: translateX(-100%); } }
+@keyframes pass { from { transform: translateX(500%); } to { transform: translateX(28.125%); } }
+@keyframes stay { from { transform: translateX(-80%); } to { transform: translateX(-4.5%); } }
+@keyframes turn { to { transform: rotate(-360deg); } }
+@keyframes road { to { transform: translateX(16.6667%); } }
+@keyframes leave { to { opacity: 0; visibility: hidden; } }
+@keyframes fade { to { opacity: 0; visibility: hidden; } }
+.ready .intro { animation: fade .7s forwards; pointer-events: none; }
+.flat .intro { display: none; }
+
+/* No WebGL: the still picture stays and the 3D-only parts go */
+.flat .look, .flat .bar nav a:first-child { display: none; }
+.flat .scene:not(.hero) { min-height: auto; padding-block: 5rem; background: #e6e8e9; }
+.flat .copy { position: static; padding: 0; }
+.flat .scene :is(h1, h2, p, dl) { opacity: 1 !important; }
+
+@media (max-width: 760px), (max-aspect-ratio: 1/1) {
+  .wall { top: 15svh; font-size: 52vw; }
+  .poster { height: 88svh; }
+  .studio::after { background: linear-gradient(rgb(6 7 9 / .82) 4%, transparent 13%), linear-gradient(transparent 38%, rgb(6 7 9 / .92) 62%); }
+  .copy, .copy.wide { top: 60svh; max-width: none; padding-bottom: 4vh; }
+  .copy p { margin-top: .7rem; }
+  h2 { font-size: clamp(1.75rem, 5vw, 2.8rem); }
+  .hero h1 { top: calc(100svh - 9.6rem); }
+  .hero p { top: calc(100svh - 6.4rem); }
+  .big { grid-template-columns: repeat(3, auto); gap: .8rem; margin-top: 1rem; }
+  .big dd { font-size: 1.9rem; } .big dt { font-size: .85rem; }
+  .buttons button { flex: 1; padding-inline: .5rem; }
+  .controls { flex-direction: column; align-items: stretch; gap: 1rem; bottom: 1.4rem; }
+  .paints { display: grid; grid-template-columns: 1fr 1fr; gap: 0 1rem; }
+  .figures { grid-template-columns: 1fr; padding-top: 4.5rem; }
+  .figures p { grid-column: 1; }
+  .dims { font-size: .8rem; }
+  footer .end { margin-top: 3rem; }
+}
+@media (max-height: 560px) and (min-width: 761px) { .copy { top: 16vh; } h2 { font-size: 1.7rem; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } .draw *, .draw { animation: none !important; } .sweep, .road { display: none; } .wipe { opacity: .8; } }

@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>M8 Competition Coupé in black</title>
+<meta name="claude:search" content="An unofficial 3D showcase of the BMW M8 Competition Coupé, like a car launch page. Scrolling walks round a black car in a pale studio, looks inside at the tan leather cabin and the seats, then the lights go off for a night scene outside and in. Visitors can turn the car, change its paint, switch the lamps and read the key figures.">
+<meta name="description" content="An unofficial 3D look at the BMW M8 Competition Coupé, in black.">
+<meta name="theme-color" content="#dcdee0">
+<style>/*CSS*/</style>
+</head>
+<body>
+<script>document.documentElement.classList.add('arriving');</script>
+<script nomodule>document.documentElement.className = 'flat';</script>
+<a class="skip" href="#figures">Skip to the figures</a>
+<div class="intro" role="status">
+  <span class="sr">Loading the 3D car</span>
+  <div class="draw" aria-hidden="true">
+    <div class="wipe"><div>/*OUTLINE*/</div></div>
+    <div class="sweep"><div><svg viewBox="-300 -80 600 160"><use href="#outline"/></svg></div></div>
+    <div class="road"><i></i></div>
+  </div>
+</div>
+<noscript><style>.intro { display: none; }</style></noscript>
+
+<header class="bar">
+  <a href="#top">M8 Competition</a>
+  <nav aria-label="Page"><a href="#look">Look round</a><a href="#figures">Figures</a></nav>
+</header>
+
+<div class="studio" aria-hidden="true">
+  <p class="wall">M8</p>
+  <img class="poster" alt="" src="/*POSTER*/">
+  <div class="dark"></div>
+  <canvas></canvas>
+  <svg class="dims"><g></g></svg>
+</div>
+
+<main id="top">
+  <section class="scene hero" data-scene="hero">
+    <h1><span class="sr">BMW M8 </span>Competition Coupé</h1>
+    <p>625 horsepower in a dark suit. Scroll to walk round it.</p>
+  </section>
+
+  <section class="scene" data-scene="nose">
+    <div class="copy">
+      <h2>The nose is mostly air intake</h2>
+      <p>BMW ties the big intakes, twin-bar kidneys and flared front arches to the job the car has to do. They also make it hard to mistake in a mirror.</p>
+    </div>
+  </section>
+
+  <section class="scene" data-scene="side">
+    <div class="copy wide">
+      <h2>Long, low, and in no hurry to say so</h2>
+      <p>Close to five metres from end to end, with a roof that stops around chest height.</p>
+    </div>
+  </section>
+
+  <section class="scene" data-scene="roof">
+    <div class="copy">
+      <h2>A carbon roof with two bubbles</h2>
+      <p>The panel is carbon fibre reinforced plastic. Its double-bubble shape is a nod to old racing cars, which needed the room for helmets.</p>
+    </div>
+  </section>
+
+  <section class="scene" data-scene="cabin">
+    <div class="copy">
+      <h2>Tan leather, and everything turned to the driver</h2>
+      <p>A thick wheel with red M buttons, two screens, and carbon strips running into the doors.</p>
+    </div>
+  </section>
+
+  <section class="scene" data-scene="seats">
+    <div class="copy">
+      <h2>Seats that hold on in the bends</h2>
+      <p>Tall side bolsters, quilted and perforated middles, and headrests built into the backs. The rear pair is there too, for short trips or short friends.</p>
+    </div>
+  </section>
+
+  <section class="scene" data-scene="drive">
+    <div class="copy">
+      <h2>Four driven wheels, until you decide on two</h2>
+      <p>M xDrive already leans on the rear axle. Switch stability control off and a 2WD mode sends everything to the back, with nothing stepping in to help.</p>
+    </div>
+  </section>
+
+  <section class="scene" data-scene="night">
+    <div class="copy">
+      <h2>Now with the studio lights off</h2>
+      <p>Only its own lamps, some haze in the air and a polished floor.</p>
+    </div>
+  </section>
+
+  <section class="scene" data-scene="glow">
+    <div class="copy">
+      <h2>After dark, the cabin lights itself</h2>
+      <p>Blue lines run along the dashboard and doors, two warm lamps shine from the roof, and every key shows its symbol.</p>
+    </div>
+  </section>
+
+  <section class="scene" data-scene="rear">
+    <div class="copy">
+      <h2>Both turbos sit inside the V</h2>
+      <p>The 4.4-litre V8 tucks its turbochargers between the cylinder banks. In the Competition it makes:</p>
+      <dl class="big">
+        <div><dt>Power</dt><dd>625 <span>hp</span></dd></div>
+        <div><dt>Torque</dt><dd>750 <span>Nm</span></dd></div>
+        <div><dt>0 to 100 km/h</dt><dd>3.2 <span>s</span></dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="scene look" id="look" data-scene="look">
+    <div class="turn" tabindex="0" role="application" aria-label="3D car. Drag, or use the arrow keys, to turn it."></div>
+    <h2>Look round it yourself</h2>
+    <div class="controls">
+      <fieldset class="paints">
+        <legend>Paint</legend>
+        <label><input type="radio" name="paint" value="black" checked><i style="--c:#0a0a0b"></i>Gloss black</label>
+        <label><input type="radio" name="paint" value="satin"><i style="--c:#2c2d2f"></i>Satin black</label>
+        <label><input type="radio" name="paint" value="blue"><i style="--c:#12305f"></i>Deep blue</label>
+        <label><input type="radio" name="paint" value="grey"><i style="--c:#7d8287"></i>Ash grey</label>
+      </fieldset>
+      <div class="buttons">
+        <button type="button" class="dusk" aria-pressed="false">Night</button>
+        <button type="button" class="lights" aria-pressed="true">Lights on</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<section class="figures" id="figures">
+  <h2>The figures</h2>
+  <table>
+    <tbody>
+      <tr><th scope="row">Engine</th><td>4.4-litre V8, two turbochargers</td></tr>
+      <tr><th scope="row">Power</th><td>460 kW (625 hp) at 6,000 rpm</td></tr>
+      <tr><th scope="row">Torque</th><td>750 Nm, 1,800 to 5,800 rpm</td></tr>
+      <tr><th scope="row">0 to 100 km/h</th><td>3.2 seconds</td></tr>
+      <tr><th scope="row">Drive</th><td>M xDrive with a 2WD mode</td></tr>
+      <tr><th scope="row">Length</th><td>4,867 mm</td></tr>
+      <tr><th scope="row">Width</th><td>1,907 mm</td></tr>
+      <tr><th scope="row">Height</th><td>1,362 mm</td></tr>
+      <tr><th scope="row">Wheelbase</th><td>2,827 mm</td></tr>
+      <tr><th scope="row">Front tyres</th><td>275/35 R 20</td></tr>
+      <tr><th scope="row">Rear tyres</th><td>285/35 R 20</td></tr>
+    </tbody>
+  </table>
+  <p>M8 Competition Coupé at its 2019 launch. Sources:
+    <a href="https://newsroom.bmwgroup.com/global/the-new-bmw-m8-coupe-and-bmw-m8-competition-coupe-the-new-bmw-m8-convertible-and-bmw-m8-competition-convertible">BMW Group launch release</a> and
+    <a href="https://www.press.bmwgroup.com/spain/article/attachment/T0296767ES/432036">BMW Group Spain data sheet</a>.</p>
+</section>
+
+<footer>
+  <p>This is an unofficial project with no connection to BMW AG, which owns the BMW and M8 trademarks.</p>
+  <p>The car was modelled from scratch in code for this page. It follows the published dimensions but is an interpretation, so small details differ from the real one. Paint names are ours.</p>
+  <p class="end" aria-hidden="true">M8</p>
+</footer>
+<script type="module">/*JS*/</script>
+</body>
+</html>

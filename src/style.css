@@ -135,5 +135,6 @@ footer .end { overflow: clip; padding: .035em .075em 0 .03em; max-width: none; w
   .dims { font-size: .8rem; }
   footer .end { margin-top: 3rem; }
 }
+@media (min-width: 761px) and (max-width: 1239px) and (min-aspect-ratio: 1001/1000) { .copy:not(.wide) { max-width: 33vw; } .copy:not(.wide) p { max-width: 31vw; } }
 @media (max-height: 560px) and (min-width: 761px) { .copy { top: 16vh; } h2 { font-size: 1.7rem; } }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } .draw *, .draw { animation: none !important; } .sweep, .road { display: none; } .wipe { opacity: .8; } }

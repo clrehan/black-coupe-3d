@@ -12,15 +12,15 @@ const still = matchMedia('(prefers-reduced-motion: reduce)');
 // "tall" is used on portrait screens, where the copy sits underneath.
 const STOPS = {
   hero:  { pos: [-6.2, .93, 4.45], look: [0, .72, 0], fov: 27, shift: [0, .032], lights: 1, wide: 1.76, tall: { pos: [-12.4, 1.9, 8.2], fov: 33, shift: [0, .02] } },
-  nose:  { pos: [-5.7, .72, 2.5], look: [-1.75, .52, .15], fov: 27, shift: [.17, .02], lights: 1, tall: { pos: [-7.6, 1, 3.2], fov: 34, shift: [0, -.17] } },
+  nose:  { pos: [-5.7, .72, 2.5], look: [-1.75, .52, .15], fov: 27, shift: [.17, .02], wide: 1.75, lights: 1, tall: { pos: [-7.6, 1, 3.2], fov: 34, shift: [0, -.17] } },
   side:  { pos: [0, .85, 11.5], look: [0, .62, 0], fov: 27, shift: [0, .13], dims: 1, tall: { pos: [0, 1, 16], fov: 38, shift: [0, -.17] } },
-  roof:  { pos: [-3.6, 5.6, 5.4], look: [.1, .8, 0], fov: 27, shift: [.19, .01], lights: 1, tall: { pos: [-6.6, 9.4, 7.6], fov: 33, shift: [0, -.19] } },
+  roof:  { pos: [-3.6, 5.6, 5.4], look: [.1, .8, 0], fov: 27, shift: [.19, .01], wide: 1.75, lights: 1, tall: { pos: [-6.6, 9.4, 7.6], fov: 33, shift: [0, -.19] } },
   cabin: { pos: [1.0, 1.17, -.05], look: [-.62, .78, .10], fov: 47, shift: [.13, 0], room: 1, tall: { pos: [.70, 1.13, .02], look: [-.62, .86, .10], fov: 66, shift: [0, -.12] } },   // seen from the back seat
   seats: { pos: [-.31, 1.11, -.12], look: [.60, .80, .42], fov: 52, shift: [.10, 0], room: 2, tall: { pos: [-.34, 1.12, -.30], look: [.55, .88, .26], fov: 68, shift: [0, -.12] } },   // seen from the dashboard
-  drive: { pos: [-3.3, .62, 4.9], look: [-1.35, .47, .7], fov: 25, shift: [.25, 0], tall: { pos: [-4.3, .8, 4.9], fov: 33, shift: [0, -.17] } },
-  night: { pos: [-6.1, .66, 3.7], look: [-.5, .62, 0], fov: 28, shift: [.17, .05], lights: 1, night: 1, tall: { pos: [-11.6, 1.5, 7.2], fov: 33, shift: [.02, -.19] } },
+  drive: { pos: [-3.3, .62, 4.9], look: [-1.35, .47, .7], fov: 25, shift: [.25, 0], wide: 1.95, tall: { pos: [-4.3, .8, 4.9], fov: 33, shift: [0, -.17] } },
+  night: { pos: [-6.1, .66, 3.7], look: [-.5, .62, 0], fov: 28, shift: [.17, .05], wide: 1.75, lights: 1, night: 1, tall: { pos: [-11.6, 1.5, 7.2], fov: 33, shift: [.02, -.19] } },
   glow:  { pos: [.68, 1.09, -.12], look: [-.55, .90, .14], fov: 54, shift: [.12, 0], lights: 1, night: 1, room: 3, tall: { pos: [.54, 1.12, .15], look: [-.62, .86, .27], fov: 66, shift: [0, -.12] } },
-  rear:  { pos: [6.0, 1.15, 3.9], look: [.95, .66, 0], fov: 27, shift: [.17, 0], lights: 1, night: 1, tall: { pos: [12, 2.2, 7.4], fov: 33, shift: [.06, -.19] } },
+  rear:  { pos: [6.0, 1.15, 3.9], look: [.95, .66, 0], fov: 27, shift: [.17, 0], wide: 1.75, lights: 1, night: 1, tall: { pos: [12, 2.2, 7.4], fov: 33, shift: [.06, -.19] } },
   look:  { pos: [-6.4, 1.5, 5.4], look: [0, .6, 0], fov: 27, shift: [0, .02], lights: 1, tall: { pos: [-12, 2.6, 9], fov: 33, shift: [0, -.06] } },
 };
 const PAINT = {

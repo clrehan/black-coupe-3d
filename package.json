@@ -1,0 +1,19 @@
+{
+  "name": "m8-studio",
+  "version": "1.0.0",
+  "description": "",
+  "scripts": {
+    "build": "node tools/build.mjs",
+    "build:car": "node tools/build-car.mjs && node tools/build.mjs"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "UNLICENSED",
+  "type": "module",
+  "dependencies": {
+    "@fontsource-variable/archivo": "^5.3.1",
+    "esbuild": "^0.28.2",
+    "three": "^0.188.0"
+  },
+  "private": true
+}
